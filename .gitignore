@@ -4,3 +4,4 @@
 *.translation
 builds/
 export/
+save_data.cfg
