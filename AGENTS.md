@@ -38,3 +38,21 @@ After each task, report concisely:
 1. Exact files created/modified and key changes.
 2. Confirmation that out-of-scope files were untouched.
 3. A short `F5` / `F6` manual test checklist and any known risks.
+
+## Additional Godot 4.8 Guardrails
+- **GDScript formatting:** Use tabs for indentation; do not use spaces for indentation.
+- **Scene integrity:** Do not introduce corrupted `uid=` or `load_steps=` metadata in `.tscn` files. Preserve valid Godot-generated metadata, and never invent `.tscn` nodes or node paths.
+- **Dynamic property checks:** Never wrap `obj.get(...)` in `bool(...)`. Guard object validity and compare the expected value explicitly, for example: `is_instance_valid(obj) and obj.get("prop") == true`.
+- **Tween sequencing:** Pair Tween `.set_parallel(true)` with `.chain().set_parallel(false)` before adding sequential steps.
+- **Protected gameplay files and save schema:** Do not modify `project.godot`, `scenes/player.tscn`, `scripts/player.gd`, or the `user://save_data.cfg` save/load schema and keys unless the task explicitly requires those changes and the user asks for those exact changes.
+
+## Commit Trailer Policy
+Every commit must include these exact co-author trailers:
+
+```text
+Co-authored-by: Copilot <198982749+Copilot@users.noreply.github.com>
+Co-authored-by: Gemini <200291788+gemini-code-assist@users.noreply.github.com>
+Co-authored-by: Google AI <176961590+gemini-code-assist[bot]@users.noreply.github.com>
+```
+
+Use only verified GitHub noreply identities; never guess `@google.com` addresses. Gemini and Google Antigravity use the supplied `gemini-code-assist` identity; do not invent a separate Antigravity bot email.
