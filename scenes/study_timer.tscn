@@ -1,0 +1,159 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/study_timer.gd" id="1_timer"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_hit.wav" id="2_chime"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.086, 0.125, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.91, 1, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.118, 0.176, 0.271, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.91, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.157, 0.251, 0.369, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.96, 1, 1)
+
+[node name="StudyTimer" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_timer")
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = 544.0
+offset_top = 4.0
+offset_right = 632.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0.74, 0.88, 0.96, 0.72)
+theme_override_colors/font_outline_color = Color(0.04, 0.06, 0.11, 0.9)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "[T] Timer"
+horizontal_alignment = 2
+
+[node name="PanelBox" type="Control" parent="."]
+visible = false
+offset_left = 476.0
+offset_top = 6.0
+offset_right = 632.0
+offset_bottom = 72.0
+mouse_filter = 2
+
+[node name="BgFrame" type="ColorRect" parent="PanelBox"]
+offset_right = 156.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0.22, 0.91, 1, 1)
+
+[node name="BgFill" type="ColorRect" parent="PanelBox"]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 155.0
+offset_bottom = 65.0
+mouse_filter = 2
+color = Color(0.043, 0.067, 0.125, 0.96)
+
+[node name="AccentBar" type="ColorRect" parent="PanelBox"]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 155.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.22, 0.91, 1, 1)
+
+[node name="ModeLabel" type="Label" parent="PanelBox"]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 92.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.22, 0.91, 1, 1)
+theme_override_font_sizes/font_size = 8
+text = "FOCUS"
+
+[node name="SessionsLabel" type="Label" parent="PanelBox"]
+offset_left = 92.0
+offset_top = 6.0
+offset_right = 150.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.58, 0.64, 0.72, 1)
+theme_override_font_sizes/font_size = 8
+text = "#0"
+horizontal_alignment = 2
+
+[node name="TimeLabel" type="Label" parent="PanelBox"]
+offset_left = 6.0
+offset_top = 18.0
+offset_right = 150.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.945, 0.961, 0.976, 1)
+theme_override_font_sizes/font_size = 16
+text = "25:00"
+horizontal_alignment = 1
+
+[node name="StartBtn" type="Button" parent="PanelBox"]
+offset_left = 6.0
+offset_top = 43.0
+offset_right = 62.0
+offset_bottom = 61.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "Start"
+
+[node name="ResetBtn" type="Button" parent="PanelBox"]
+offset_left = 66.0
+offset_top = 43.0
+offset_right = 106.0
+offset_bottom = 61.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "Reset"
+
+[node name="ModeBtn" type="Button" parent="PanelBox"]
+offset_left = 110.0
+offset_top = 43.0
+offset_right = 150.0
+offset_bottom = 61.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "Mode"
+
+[node name="ChimeSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_chime")
+volume_db = -10.0
+pitch_scale = 1.6

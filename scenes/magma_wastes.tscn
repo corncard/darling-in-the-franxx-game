@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/magma_wastes.gd" id="1_wastes"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/klaxosaur_hound.tscn" id="3_hound"]
+[ext_resource type="PackedScene" path="res://scenes/klaxosaur_moho.tscn" id="4_moho"]
+[ext_resource type="PackedScene" path="res://scenes/combat_hud.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_lg"]
+size = Vector2(28, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock_sm"]
+size = Vector2(24, 10)
+
+[node name="MagmaWastes" type="Node2D"]
+script = ExtResource("1_wastes")
+hound_scene = ExtResource("3_hound")
+moho_scene = ExtResource("4_moho")
+
+[node name="TerrainBounds" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="NorthCliff" type="CollisionPolygon2D" parent="TerrainBounds"]
+polygon = PackedVector2Array(-610, -430, 610, -430, 610, -250, 510, -270, 430, -315, 280, -335, 120, -320, 0, -340, -150, -325, -310, -340, -440, -305, -525, -255, -610, -240)
+
+[node name="WestCliff" type="CollisionPolygon2D" parent="TerrainBounds"]
+polygon = PackedVector2Array(-610, -260, -515, -260, -495, -150, -530, -30, -505, 95, -475, 205, -520, 280, -610, 280)
+
+[node name="EastCliff" type="CollisionPolygon2D" parent="TerrainBounds"]
+polygon = PackedVector2Array(610, -260, 610, 290, 515, 290, 485, 195, 525, 80, 500, -45, 530, -165, 505, -260)
+
+[node name="SouthFissure" type="CollisionPolygon2D" parent="TerrainBounds"]
+polygon = PackedVector2Array(-610, 265, -475, 205, -360, 275, -220, 295, -96, 320, -80, 342, 80, 342, 96, 320, 235, 295, 380, 270, 485, 195, 610, 275, 610, 430, -610, 430)
+
+[node name="FloorFX" type="Node2D" parent="."]
+
+[node name="Entities" type="Node2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+
+[node name="Player" parent="Entities" instance=ExtResource("2_player")]
+position = Vector2(0, 256)
+hurt_invuln_time = 0.75
+
+[node name="Camera2D" type="Camera2D" parent="Entities/Player"]
+limit_left = -600
+limit_top = -420
+limit_right = 600
+limit_bottom = 420
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="OutcropNW" type="StaticBody2D" parent="Entities"]
+position = Vector2(-350, -180)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/OutcropNW"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_rock_lg")
+
+[node name="Shadow" type="Polygon2D" parent="Entities/OutcropNW"]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-17, 1, 17, 1, 15, -9, -15, -9)
+
+[node name="RockBase" type="Polygon2D" parent="Entities/OutcropNW"]
+color = Color(0.145, 0.102, 0.098, 1)
+polygon = PackedVector2Array(-15, 0, 15, 0, 12, -14, 2, -20, -11, -15)
+
+[node name="RockRidge" type="Polygon2D" parent="Entities/OutcropNW"]
+color = Color(0.243, 0.165, 0.149, 1)
+polygon = PackedVector2Array(-11, -15, 2, -20, 10, -13, -3, -10)
+
+[node name="RockRim" type="Polygon2D" parent="Entities/OutcropNW"]
+color = Color(0.376, 0.235, 0.196, 1)
+polygon = PackedVector2Array(-11, -15, 2, -20, 2, -18, -10, -14)
+
+[node name="OutcropNE" type="StaticBody2D" parent="Entities"]
+position = Vector2(360, -150)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/OutcropNE"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_rock_sm")
+
+[node name="Shadow" type="Polygon2D" parent="Entities/OutcropNE"]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-14, 1, 14, 1, 12, -8, -12, -8)
+
+[node name="RockBase" type="Polygon2D" parent="Entities/OutcropNE"]
+color = Color(0.145, 0.102, 0.098, 1)
+polygon = PackedVector2Array(-12, 0, 13, 0, 10, -13, -2, -17, -11, -11)
+
+[node name="RockRidge" type="Polygon2D" parent="Entities/OutcropNE"]
+color = Color(0.243, 0.165, 0.149, 1)
+polygon = PackedVector2Array(-10, -11, -2, -17, 9, -12, 0, -8)
+
+[node name="OutcropSW" type="StaticBody2D" parent="Entities"]
+position = Vector2(-310, 140)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/OutcropSW"]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_rock_sm")
+
+[node name="Shadow" type="Polygon2D" parent="Entities/OutcropSW"]
+color = Color(0, 0, 0, 0.3)
+polygon = PackedVector2Array(-15, 1, 15, 1, 13, -8, -13, -8)
+
+[node name="RockBase" type="Polygon2D" parent="Entities/OutcropSW"]
+color = Color(0.153, 0.102, 0.098, 1)
+polygon = PackedVector2Array(-13, 0, 13, 0, 11, -12, -3, -16, -12, -10)
+
+[node name="WarmRim" type="Polygon2D" parent="Entities/OutcropSW"]
+color = Color(0.54, 0.24, 0.16, 0.7)
+polygon = PackedVector2Array(-12, -1, 12, -1, 11, -3, -11, -3)
+
+[node name="AshFX" type="Node2D" parent="."]
+z_index = 2
+
+[node name="CombatHUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ZoneTitle" type="Label" parent="UI"]
+offset_top = 42.0
+offset_right = 640.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.96, 0.82, 0.68, 0.92)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.06, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "MAGMA WASTES"
+horizontal_alignment = 1
+
+[node name="BannerLabel" type="Label" parent="UI"]
+visible = false
+offset_top = 56.0
+offset_right = 640.0
+offset_bottom = 78.0
+theme_override_colors/font_color = Color(0.98, 0.92, 0.74, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.11, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "SECTOR CLEAR"
+horizontal_alignment = 1
+
+[node name="ExtractPrompt" type="Label" parent="UI"]
+visible = false
+offset_top = 78.0
+offset_right = 640.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.72, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.09, 0.12, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "[E] Return to Mistilteinn"
+horizontal_alignment = 1
+
+[node name="BossBar" type="Control" parent="UI"]
+visible = false
+offset_left = 200.0
+offset_top = 10.0
+offset_right = 440.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="BossLabel" type="Label" parent="UI/BossBar"]
+offset_right = 240.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.76, 0.96, 1, 0.95)
+theme_override_colors/font_outline_color = Color(0.07, 0.09, 0.12, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "MOHOROVICIC-CLASS"
+horizontal_alignment = 1
+
+[node name="RigBar" type="Control" parent="UI"]
+visible = false
+offset_left = 200.0
+offset_top = 31.0
+offset_right = 440.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="RigLabel" type="Label" parent="UI/RigBar"]
+offset_top = -1.0
+offset_right = 240.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(1, 0.84, 0.56, 0.96)
+theme_override_colors/font_outline_color = Color(0.07, 0.09, 0.12, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+text = "MAGMA TRANSFER  0%"
+horizontal_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="UI"]
+z_index = 10
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DamageEdge" type="Control" parent="UI"]
+z_index = 5
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2

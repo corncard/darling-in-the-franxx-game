@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ally_franxx.gd" id="1_ally"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_thrust.wav" id="2_shoot_sfx"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_hit.wav" id="3_hit_sfx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 8.0
+
+[node name="AllyFranxx" type="CharacterBody2D" groups=["ally_franxx"]]
+collision_layer = 0
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_ally")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.32)
+polygon = PackedVector2Array(-8, 0, -5, -3, 0, -4, 5, -3, 8, 0, 5, 3, 0, 4, -5, 3)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="BodyCanvas" type="Node2D" parent="Visual"]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="ShootSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_shoot_sfx")
+volume_db = -14.0
+pitch_scale = 1.6
+
+[node name="HitSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_hit_sfx")
+volume_db = -8.0
+pitch_scale = 0.85

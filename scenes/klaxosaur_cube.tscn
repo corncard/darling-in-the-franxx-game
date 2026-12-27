@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/klaxosaur_cube.gd" id="1_cube"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_thrust.wav" id="2_charge_sfx"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_hit.wav" id="3_impact_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(58, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(82, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_charge"]
+size = Vector2(76, 56)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slam"]
+radius = 78.0
+
+[node name="KlaxosaurCube" type="CharacterBody2D" groups=["heavy_enemy"]]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_cube")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="TelegraphZone" type="Node2D" parent="."]
+z_index = -1
+
+[node name="ShockFX" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-38, 12, 38, 12, 34, 22, -34, 22)
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="LowerLegs" type="Node2D" parent="Visual"]
+position = Vector2(0, -14)
+
+[node name="LeftPillarLeg" type="Polygon2D" parent="Visual/LowerLegs"]
+color = Color(0.055, 0.075, 0.114, 1)
+polygon = PackedVector2Array(-26, -24, -8, -24, -6, 0, -28, 0)
+
+[node name="RightPillarLeg" type="Polygon2D" parent="Visual/LowerLegs"]
+color = Color(0.055, 0.075, 0.114, 1)
+polygon = PackedVector2Array(8, -24, 26, -24, 28, 0, 6, 0)
+
+[node name="TorsoCore" type="Node2D" parent="Visual"]
+
+[node name="MonolithChassis" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.055, 0.075, 0.114, 1)
+polygon = PackedVector2Array(-34, -58, 34, -58, 34, 10, -34, 10)
+
+[node name="InnerTrim" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.086, 0.114, 0.173, 1)
+polygon = PackedVector2Array(-30, -54, 30, -54, 30, 6, -30, 6)
+
+[node name="ChestChamber" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.02, 0.027, 0.047, 1)
+polygon = PackedVector2Array(-18, -42, 18, -42, 18, -6, -18, -6)
+
+[node name="CoreHalo" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.22, 0.91, 1, 0.42)
+polygon = PackedVector2Array(0, -40, 16, -24, 0, -8, -16, -24)
+
+[node name="CoreSphere" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.918, 1, 1, 1)
+polygon = PackedVector2Array(0, -34, 10, -24, 0, -14, -10, -24)
+
+[node name="ChestShutterL" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.106, 0.141, 0.212, 1)
+polygon = PackedVector2Array(-18, -42, 0, -42, 0, -6, -18, -6)
+
+[node name="ChestShutterR" type="Polygon2D" parent="Visual/TorsoCore"]
+color = Color(0.106, 0.141, 0.212, 1)
+polygon = PackedVector2Array(0, -42, 18, -42, 18, -6, 0, -6)
+
+[node name="TorsoGridLines" type="Line2D" parent="Visual/TorsoCore"]
+points = PackedVector2Array(-32, -24, 32, -24, 32, -56, -32, -56, -32, 8, 32, 8, 32, -24)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+joint_mode = 1
+
+[node name="HornCrest" type="Node2D" parent="Visual"]
+
+[node name="CrownPlate" type="Polygon2D" parent="Visual/HornCrest"]
+color = Color(0.071, 0.094, 0.145, 1)
+polygon = PackedVector2Array(-20, -58, 20, -58, 16, -72, -16, -72)
+
+[node name="HornL" type="Polygon2D" parent="Visual/HornCrest"]
+color = Color(0.055, 0.075, 0.114, 1)
+polygon = PackedVector2Array(-30, -56, -18, -64, -26, -86, -40, -76)
+
+[node name="HornR" type="Polygon2D" parent="Visual/HornCrest"]
+color = Color(0.055, 0.075, 0.114, 1)
+polygon = PackedVector2Array(30, -56, 18, -64, 26, -86, 40, -76)
+
+[node name="VisorSlit" type="Polygon2D" parent="Visual/HornCrest"]
+color = Color(0, 0.898, 1, 1)
+polygon = PackedVector2Array(-14, -64, 14, -64, 11, -60, -11, -60)
+
+[node name="HornCircuitL" type="Line2D" parent="Visual/HornCrest"]
+points = PackedVector2Array(-26, -60, -28, -80)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+
+[node name="HornCircuitR" type="Line2D" parent="Visual/HornCrest"]
+points = PackedVector2Array(26, -60, 28, -80)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+
+[node name="LeftShoulderRig" type="Node2D" parent="Visual"]
+
+[node name="LeftPauldron" type="Polygon2D" parent="Visual/LeftShoulderRig"]
+color = Color(0.075, 0.102, 0.157, 1)
+polygon = PackedVector2Array(-34, -56, -14, -56, -14, 6, -34, 6)
+
+[node name="LeftGridLine" type="Line2D" parent="Visual/LeftShoulderRig"]
+points = PackedVector2Array(-32, -46, -16, -46, -16, -4, -32, -4)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+
+[node name="PileBunkerL" type="Polygon2D" parent="Visual/LeftShoulderRig"]
+position = Vector2(0, -10)
+color = Color(0.118, 0.153, 0.227, 1)
+polygon = PackedVector2Array(-31, -8, -17, -8, -17, 14, -24, 28, -31, 14)
+
+[node name="PistonLineL" type="Line2D" parent="Visual/LeftShoulderRig/PileBunkerL"]
+points = PackedVector2Array(-24, -6, -24, 20)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+
+[node name="RightShoulderRig" type="Node2D" parent="Visual"]
+
+[node name="RightPauldron" type="Polygon2D" parent="Visual/RightShoulderRig"]
+color = Color(0.075, 0.102, 0.157, 1)
+polygon = PackedVector2Array(14, -56, 34, -56, 34, 6, 14, 6)
+
+[node name="RightGridLine" type="Line2D" parent="Visual/RightShoulderRig"]
+points = PackedVector2Array(32, -46, 16, -46, 16, -4, 32, -4)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+
+[node name="PileBunkerR" type="Polygon2D" parent="Visual/RightShoulderRig"]
+position = Vector2(0, -10)
+color = Color(0.118, 0.153, 0.227, 1)
+polygon = PackedVector2Array(17, -8, 31, -8, 31, 14, 24, 28, 17, 14)
+
+[node name="PistonLineR" type="Line2D" parent="Visual/RightShoulderRig/PileBunkerR"]
+points = PackedVector2Array(24, -6, 24, 20)
+width = 1.5
+default_color = Color(0, 0.898, 1, 1)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(0, -12)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="ChargeShape" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("RectangleShape2D_charge")
+disabled = true
+
+[node name="BunkerSlamShape" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("CircleShape2D_slam")
+disabled = true
+
+[node name="ChargeSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_charge_sfx")
+volume_db = -2.0
+
+[node name="ImpactSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_impact_sfx")
+volume_db = -1.0

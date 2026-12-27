@@ -1,0 +1,703 @@
+[gd_scene format=3 uid="uid://csp68q7dh5nls"]
+
+[ext_resource type="Script" uid="uid://cbc0vwcxk6vei" path="res://scripts/ep4_worm_sortie.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/delphinium.tscn" id="2_delph"]
+[ext_resource type="PackedScene" path="res://scenes/argentea.tscn" id="3_arg"]
+[ext_resource type="PackedScene" path="res://scenes/genista.tscn" id="4_gen"]
+[ext_resource type="PackedScene" path="res://scenes/chlorophytum.tscn" id="5_chl"]
+[ext_resource type="PackedScene" path="res://scenes/klaxosaur_worm.tscn" id="6_worm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h"]
+size = Vector2(1104, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v"]
+size = Vector2(32, 664)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rock"]
+size = Vector2(40, 22)
+
+[node name="Ep4WormSortie" type="Node2D" unique_id=1092844145]
+script = ExtResource("1_arena")
+worm_scene = ExtResource("6_worm")
+
+[node name="CanyonBounds" type="StaticBody2D" parent="." unique_id=704917042]
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="CanyonBounds" unique_id=686088222]
+position = Vector2(0, -316)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="CanyonBounds" unique_id=1627419977]
+position = Vector2(0, 316)
+shape = SubResource("RectangleShape2D_h")
+
+[node name="Left" type="CollisionShape2D" parent="CanyonBounds" unique_id=1744579368]
+position = Vector2(-536, 0)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="Right" type="CollisionShape2D" parent="CanyonBounds" unique_id=726229767]
+position = Vector2(536, 0)
+shape = SubResource("RectangleShape2D_v")
+
+[node name="FloorFX" type="Node2D" parent="." unique_id=1091084640]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=89950608]
+position = Vector2(0, 152)
+limit_left = -580
+limit_top = -360
+limit_right = 580
+limit_bottom = 360
+
+[node name="Entities" type="Node2D" parent="." unique_id=834430732]
+z_index = 1
+y_sort_enabled = true
+
+[node name="Delphinium" parent="Entities" unique_id=1041073861 instance=ExtResource("2_delph")]
+position = Vector2(-36, 152)
+ai_detect_range = 360.0
+
+[node name="Argentea" parent="Entities" unique_id=971918464 instance=ExtResource("3_arg")]
+position = Vector2(-92, 178)
+wing_offset = Vector2(-54, 24)
+ai_detect_range = 360.0
+
+[node name="Genista" parent="Entities" unique_id=52241369 instance=ExtResource("4_gen")]
+position = Vector2(36, 178)
+wing_offset = Vector2(50, 26)
+ai_detect_range = 360.0
+
+[node name="Chlorophytum" parent="Entities" unique_id=26384417 instance=ExtResource("5_chl")]
+position = Vector2(98, 154)
+wing_offset = Vector2(92, -6)
+ai_detect_range = 360.0
+
+[node name="CanyonRockW" type="StaticBody2D" parent="Entities" unique_id=21966790]
+position = Vector2(-220, -30)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/CanyonRockW" unique_id=1038116604]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Shadow" type="Polygon2D" parent="Entities/CanyonRockW" unique_id=2112446793]
+color = Color(0, 0, 0, 0.36)
+polygon = PackedVector2Array(-26, 4, 26, 4, 22, -16, -22, -16)
+
+[node name="Base" type="Polygon2D" parent="Entities/CanyonRockW" unique_id=1411189240]
+color = Color(0.28, 0.17, 0.12, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 19, -22, -20, -22)
+
+[node name="Spire" type="Polygon2D" parent="Entities/CanyonRockW" unique_id=1246923775]
+color = Color(0.39, 0.24, 0.17, 1)
+polygon = PackedVector2Array(-18, -20, 17, -20, 12, -52, -10, -58, -19, -40)
+
+[node name="TopRim" type="Polygon2D" parent="Entities/CanyonRockW" unique_id=1563850799]
+color = Color(0.55, 0.35, 0.24, 1)
+polygon = PackedVector2Array(-10, -58, 12, -52, 6, -42, -14, -46)
+
+[node name="CanyonRockE" type="StaticBody2D" parent="Entities" unique_id=505190909]
+position = Vector2(220, -30)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/CanyonRockE" unique_id=44876998]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_rock")
+
+[node name="Shadow" type="Polygon2D" parent="Entities/CanyonRockE" unique_id=714464669]
+color = Color(0, 0, 0, 0.36)
+polygon = PackedVector2Array(-26, 4, 26, 4, 22, -16, -22, -16)
+
+[node name="Base" type="Polygon2D" parent="Entities/CanyonRockE" unique_id=1008826374]
+color = Color(0.28, 0.17, 0.12, 1)
+polygon = PackedVector2Array(-22, 0, 22, 0, 19, -22, -20, -22)
+
+[node name="Spire" type="Polygon2D" parent="Entities/CanyonRockE" unique_id=449540022]
+color = Color(0.39, 0.24, 0.17, 1)
+polygon = PackedVector2Array(-17, -20, 19, -20, 15, -50, -8, -56, -15, -38)
+
+[node name="TopRim" type="Polygon2D" parent="Entities/CanyonRockE" unique_id=1014487321]
+color = Color(0.55, 0.35, 0.24, 1)
+polygon = PackedVector2Array(-8, -56, 15, -50, 10, -40, -12, -45)
+
+[node name="DustFX" type="Node2D" parent="." unique_id=1028964346]
+z_index = 2
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1531876907]
+
+[node name="HudBox" type="Control" parent="UI" unique_id=2109559256]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 266.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="ActiveLabel" type="Label" parent="UI/HudBox" unique_id=940729769]
+layout_mode = 0
+offset_right = 248.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.88, 0.96, 1, 0.98)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "[1] DELPHINIUM · ENVY SHOP"
+
+[node name="HpFrame" type="ColorRect" parent="UI/HudBox" unique_id=524610730]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 124.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="HpBg" type="ColorRect" parent="UI/HudBox" unique_id=1254795177]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 13.0
+offset_right = 123.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.14, 0.08, 0.1, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/HudBox" unique_id=1705767724]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 13.0
+offset_right = 123.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22, 0.71, 1, 1)
+
+[node name="HpValue" type="Label" parent="UI/HudBox" unique_id=1082392162]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 10.0
+offset_right = 198.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+text = "105/105"
+
+[node name="SpecFrame" type="ColorRect" parent="UI/HudBox" unique_id=955314858]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 124.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="SpecBg" type="ColorRect" parent="UI/HudBox" unique_id=1487038407]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 23.0
+offset_right = 123.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.09, 0.11, 0.14, 1)
+
+[node name="SpecFill" type="ColorRect" parent="UI/HudBox" unique_id=807904028]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 23.0
+offset_right = 123.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(1, 0.43, 0.1, 1)
+
+[node name="SpecLabel" type="Label" parent="UI/HudBox" unique_id=189370917]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 20.0
+offset_right = 248.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.84, 0.56, 0.94)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+text = "BLADE LAUNCH"
+
+[node name="Roster0" type="Control" parent="UI/HudBox" unique_id=1615999257]
+anchors_preset = 0
+offset_top = 31.0
+offset_right = 48.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="UI/HudBox/Roster0" unique_id=1069432058]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.22, 0.71, 1, 1)
+
+[node name="Bg" type="ColorRect" parent="UI/HudBox/Roster0" unique_id=1077495851]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.12, 0.92)
+
+[node name="Lbl" type="Label" parent="UI/HudBox/Roster0" unique_id=225248086]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.88, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 7
+text = "[1] DEL"
+
+[node name="HpBg" type="ColorRect" parent="UI/HudBox/Roster0" unique_id=1476132471]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.16, 0.09, 0.11, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/HudBox/Roster0" unique_id=642921704]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.22, 0.71, 1, 1)
+
+[node name="Roster1" type="Control" parent="UI/HudBox" unique_id=233420204]
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 31.0
+offset_right = 99.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="UI/HudBox/Roster1" unique_id=495134597]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.3, 0.7)
+
+[node name="Bg" type="ColorRect" parent="UI/HudBox/Roster1" unique_id=1925858665]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.12, 0.85)
+
+[node name="Lbl" type="Label" parent="UI/HudBox/Roster1" unique_id=22944767]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 0.76, 0.85, 0.9)
+theme_override_font_sizes/font_size = 7
+text = "[2] ARG"
+
+[node name="HpBg" type="ColorRect" parent="UI/HudBox/Roster1" unique_id=845979093]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.16, 0.09, 0.11, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/HudBox/Roster1" unique_id=1008124288]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 0.46, 0.63, 1)
+
+[node name="Roster2" type="Control" parent="UI/HudBox" unique_id=915845308]
+anchors_preset = 0
+offset_left = 102.0
+offset_top = 31.0
+offset_right = 150.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="UI/HudBox/Roster2" unique_id=457953546]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.3, 0.7)
+
+[node name="Bg" type="ColorRect" parent="UI/HudBox/Roster2" unique_id=1554275436]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.12, 0.85)
+
+[node name="Lbl" type="Label" parent="UI/HudBox/Roster2" unique_id=1089072014]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 0.9)
+theme_override_font_sizes/font_size = 7
+text = "[3] GEN"
+
+[node name="HpBg" type="ColorRect" parent="UI/HudBox/Roster2" unique_id=2036632072]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.16, 0.09, 0.11, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/HudBox/Roster2" unique_id=1809678577]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 0.84, 0, 1)
+
+[node name="Roster3" type="Control" parent="UI/HudBox" unique_id=449797327]
+anchors_preset = 0
+offset_left = 153.0
+offset_top = 31.0
+offset_right = 201.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="UI/HudBox/Roster3" unique_id=1336361893]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.2, 0.24, 0.3, 0.7)
+
+[node name="Bg" type="ColorRect" parent="UI/HudBox/Roster3" unique_id=173275990]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.06, 0.08, 0.12, 0.85)
+
+[node name="Lbl" type="Label" parent="UI/HudBox/Roster3" unique_id=1974214414]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(0.84, 0.72, 1, 0.95)
+theme_override_font_sizes/font_size = 7
+text = "[4] CHL"
+
+[node name="HpBg" type="ColorRect" parent="UI/HudBox/Roster3" unique_id=770058057]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.16, 0.09, 0.11, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/HudBox/Roster3" unique_id=820972654]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.7, 0.53, 1, 1)
+
+[node name="Roster4" type="Control" parent="UI/HudBox" unique_id=1017140060]
+visible = false
+anchors_preset = 0
+offset_left = 204.0
+offset_top = 31.0
+offset_right = 252.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Border" type="ColorRect" parent="UI/HudBox/Roster4" unique_id=864620656]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(1, 0.18, 0.28, 1)
+
+[node name="Bg" type="ColorRect" parent="UI/HudBox/Roster4" unique_id=1450205791]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.12, 0.05, 0.08, 0.92)
+
+[node name="Lbl" type="Label" parent="UI/HudBox/Roster4" unique_id=311598859]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 45.0
+offset_bottom = 12.0
+theme_override_colors/font_color = Color(1, 0.86, 0.88, 1)
+theme_override_font_sizes/font_size = 7
+text = "[5] STR"
+
+[node name="HpBg" type="ColorRect" parent="UI/HudBox/Roster4" unique_id=1180251313]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.16, 0.09, 0.11, 1)
+
+[node name="HpFill" type="ColorRect" parent="UI/HudBox/Roster4" unique_id=724352546]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 13.0
+offset_right = 45.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(1, 0.18, 0.28, 1)
+
+[node name="BossBox" type="Control" parent="UI" unique_id=704305084]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 274.0
+offset_top = 8.0
+offset_right = 494.0
+offset_bottom = 34.0
+mouse_filter = 2
+
+[node name="BossLabel" type="Label" parent="UI/BossBox" unique_id=923036967]
+layout_mode = 0
+offset_right = 126.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+text = "WORM-CLASS KLAXOSAUR"
+
+[node name="BossStatus" type="Label" parent="UI/BossBox" unique_id=1581802019]
+layout_mode = 0
+offset_left = 120.0
+offset_right = 220.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.4, 0.91, 1, 0.96)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+text = "SURFACED"
+horizontal_alignment = 2
+
+[node name="BossFrame" type="ColorRect" parent="UI/BossBox" unique_id=535460765]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 220.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="BossBg" type="ColorRect" parent="UI/BossBox" unique_id=2027499602]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 14.0
+offset_right = 218.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.16, 0.1, 0.12, 1)
+
+[node name="BossFill" type="ColorRect" parent="UI/BossBox" unique_id=1464161049]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 14.0
+offset_right = 218.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0, 0.9, 1, 1)
+
+[node name="Ride2Tick" type="ColorRect" parent="UI/BossBox" unique_id=1845786689]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 12.0
+offset_right = 90.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(1, 0.18, 0.28, 0.95)
+
+[node name="WaveLabel" type="Label" parent="UI" unique_id=619317919]
+offset_left = 502.0
+offset_top = 8.0
+offset_right = 630.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.98, 0.86, 0.62, 0.98)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "EP 4 · PIN DOWN"
+horizontal_alignment = 2
+
+[node name="HelpLabel" type="Label" parent="UI" unique_id=834207916]
+offset_left = 10.0
+offset_top = 342.0
+offset_right = 560.0
+offset_bottom = 355.0
+theme_override_colors/font_color = Color(0.86, 0.82, 0.76, 0.82)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.04, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 7
+text = "[1-5] Swap  [LMB] Attack / Rapid Wing Span  [RMB/F] Special / Hook  [SPACE] Dash  [R] Reset"
+
+[node name="ZoneTitle" type="Label" parent="UI" unique_id=1803414478]
+offset_top = 60.0
+offset_right = 640.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(1, 0.84, 0.62, 0.98)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.04, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 11
+text = "EP 4 · PLANTATION 13 WASTELAND CANYON"
+horizontal_alignment = 1
+
+[node name="BannerLabel" type="Label" parent="UI" unique_id=752483420]
+visible = false
+offset_top = 78.0
+offset_right = 640.0
+offset_bottom = 98.0
+theme_override_colors/font_color = Color(1, 0.72, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.05, 0.06, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "WARNING: WORM-CLASS KLAXOSAUR"
+horizontal_alignment = 1
+
+[node name="DialogueBanner" type="Control" parent="UI" unique_id=60188714]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 70.0
+offset_top = 286.0
+offset_right = 570.0
+offset_bottom = 316.0
+mouse_filter = 2
+
+[node name="Bg" type="ColorRect" parent="UI/DialogueBanner" unique_id=811751745]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.05, 0.04, 0.06, 0.88)
+
+[node name="AccentL" type="ColorRect" parent="UI/DialogueBanner" unique_id=2087624855]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(1, 0.14, 0.26, 1)
+
+[node name="Text" type="Label" parent="UI/DialogueBanner" unique_id=864028263]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 4.0
+offset_right = 492.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.98, 0.94, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.04, 0.06, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Strelizia (Hiro & Zero Two) — Ride 2/3 engaged!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CompleteOverlay" type="Control" parent="UI" unique_id=1678302442]
+visible = false
+z_index = 8
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="DimBg" type="ColorRect" parent="UI/CompleteOverlay" unique_id=1165497972]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.05, 0.72)
+
+[node name="PanelBorder" type="ColorRect" parent="UI/CompleteOverlay" unique_id=1869969619]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 108.0
+offset_right = 450.0
+offset_bottom = 248.0
+mouse_filter = 2
+color = Color(1, 0.84, 0.31, 1)
+
+[node name="PanelBg" type="ColorRect" parent="UI/CompleteOverlay" unique_id=1372620214]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 109.0
+offset_right = 449.0
+offset_bottom = 247.0
+mouse_filter = 2
+color = Color(0.06, 0.05, 0.08, 1)
+
+[node name="Title" type="Label" parent="UI/CompleteOverlay" unique_id=574480641]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 122.0
+offset_right = 450.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.04, 0.06, 0.96)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 13
+text = "SORTIE COMPLETE"
+horizontal_alignment = 1
+
+[node name="SubTitle" type="Label" parent="UI/CompleteOverlay" unique_id=1850321896]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 145.0
+offset_right = 450.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.45, 0.94, 1, 0.95)
+theme_override_font_sizes/font_size = 8
+text = "EP 4 · RIDE 2/3 — WORM CORE SHATTERED"
+horizontal_alignment = 1
+
+[node name="DamageEdge" type="Control" parent="UI" unique_id=472906881]
+z_index = 5
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="FadeRect" type="ColorRect" parent="UI" unique_id=1740347469]
+z_index = 10
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

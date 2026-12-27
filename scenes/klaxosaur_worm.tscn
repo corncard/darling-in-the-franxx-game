@@ -1,0 +1,111 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/klaxosaur_worm.gd" id="1_worm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/klaxosaur_worm_parts.png" id="2_worm_sheet"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_thrust.wav" id="3_roar"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_hit.wav" id="4_impact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_head_hurt"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_seg_hurt"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slam"]
+radius = 76.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_beam"]
+size = Vector2(360, 22)
+
+[node name="KlaxosaurWorm" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_worm")
+max_hp = 680
+move_speed = 115.0
+contact_damage = 18
+core_threshold = 0.35
+head_rotation_offset_deg = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_body")
+
+[node name="ShadowCanvas" type="Node2D" parent="."]
+z_index = -2
+
+[node name="TelegraphZone" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Segments" type="Node2D" parent="."]
+
+[node name="HeadSprite" type="Sprite2D" parent="."]
+z_index = 2
+texture_filter = 1
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_worm_sheet")
+hframes = 3
+
+[node name="BeamCanvas" type="Node2D" parent="."]
+z_index = 3
+
+[node name="DustTrailParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 24
+lifetime = 0.45
+emission_shape = 1
+emission_sphere_radius = 18.0
+direction = Vector2(0, -1)
+spread = 95.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 24.0
+initial_velocity_max = 68.0
+scale_amount_min = 2.0
+scale_amount_max = 4.2
+color = Color(0.608, 0.42, 0.278, 0.9)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="HeadShape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_head_hurt")
+
+[node name="BodyShape1" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_seg_hurt")
+
+[node name="BodyShape2" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_seg_hurt")
+
+[node name="BodyShape3" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_seg_hurt")
+
+[node name="BodyShape4" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_seg_hurt")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="BodySlamShape" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("CircleShape2D_slam")
+disabled = true
+
+[node name="BeamShape" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("RectangleShape2D_beam")
+disabled = true
+
+[node name="RoarSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_roar")
+volume_db = -3.0
+
+[node name="ImpactSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_impact")
+volume_db = -1.0

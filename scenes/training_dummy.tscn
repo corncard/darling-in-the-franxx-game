@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dqut573fbosrx"]
+
+[ext_resource type="Script" uid="uid://dya74rs4o00y1" path="res://scripts/training_dummy.gd" id="1_dummy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(24, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slam"]
+radius = 80.0
+
+[node name="TrainingDummy" type="StaticBody2D" unique_id=1403742056]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=275747203]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="SlamZone" type="Node2D" parent="." unique_id=530003046]
+z_index = -1
+
+[node name="Visual" type="Node2D" parent="." unique_id=456017944]
+
+[node name="Shadow" type="Polygon2D" parent="Visual" unique_id=1251784005]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-12, 0, -9, -4, 0, -5, 9, -4, 12, 0, 9, 4, 0, 5, -9, 4)
+
+[node name="Base" type="Polygon2D" parent="Visual" unique_id=695852557]
+color = Color(0.29, 0.33, 0.4, 1)
+polygon = PackedVector2Array(-8, 0, 8, 0, 6, -8, -6, -8)
+
+[node name="Body" type="Polygon2D" parent="Visual" unique_id=1337669098]
+color = Color(0.54, 0.58, 0.65, 1)
+polygon = PackedVector2Array(-10, -8, 10, -8, 10, -28, -10, -28)
+
+[node name="Head" type="Polygon2D" parent="Visual" unique_id=446704566]
+color = Color(0.62, 0.66, 0.73, 1)
+polygon = PackedVector2Array(-7, -28, 7, -28, 7, -38, -7, -38)
+
+[node name="Eye" type="Polygon2D" parent="Visual" unique_id=985055554]
+color = Color(0.3, 0.9, 1, 1)
+polygon = PackedVector2Array(-5, -32, 5, -32, 5, -35, -5, -35)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=770367880]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1934301638]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="SlamHitbox" type="Area2D" parent="." unique_id=60716591]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlamHitbox" unique_id=378442380]
+shape = SubResource("CircleShape2D_slam")

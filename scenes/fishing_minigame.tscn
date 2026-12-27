@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fishing_minigame.gd" id="1_fish"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_hit.wav" id="2_hit_sfx"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lance_thrust.wav" id="3_bite_sfx"]
+
+[node name="FishingMinigame" type="CanvasLayer"]
+layer = 2
+visible = false
+script = ExtResource("1_fish")
+
+[node name="PanelBox" type="Control" parent="."]
+offset_left = 152.0
+offset_top = 248.0
+offset_right = 488.0
+offset_bottom = 338.0
+mouse_filter = 2
+
+[node name="BgFrame" type="ColorRect" parent="PanelBox"]
+offset_right = 336.0
+offset_bottom = 90.0
+mouse_filter = 2
+color = Color(0.051, 0.067, 0.09, 0.96)
+
+[node name="BgFill" type="ColorRect" parent="PanelBox"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 334.0
+offset_bottom = 88.0
+mouse_filter = 2
+color = Color(0.086, 0.118, 0.153, 0.96)
+
+[node name="StatusLabel" type="Label" parent="PanelBox"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 328.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.92, 0.94, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 10
+text = "Waiting..."
+horizontal_alignment = 1
+
+[node name="TrackBox" type="Control" parent="PanelBox"]
+visible = false
+offset_left = 16.0
+offset_top = 30.0
+offset_right = 320.0
+offset_bottom = 62.0
+mouse_filter = 2
+
+[node name="TrackBg" type="ColorRect" parent="PanelBox/TrackBox"]
+offset_right = 304.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.051, 0.075, 0.102, 1)
+
+[node name="TargetZone" type="ColorRect" parent="PanelBox/TrackBox"]
+offset_left = 22.0
+offset_top = 2.0
+offset_right = 54.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.11, 0.18, 0.23, 1)
+
+[node name="TargetBorderTop" type="ColorRect" parent="PanelBox/TrackBox"]
+offset_left = 22.0
+offset_top = 2.0
+offset_right = 54.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.45, 0.72, 0.84, 0.9)
+
+[node name="TargetBorderBot" type="ColorRect" parent="PanelBox/TrackBox"]
+offset_left = 22.0
+offset_top = 29.0
+offset_right = 54.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.45, 0.72, 0.84, 0.9)
+
+[node name="TargetBorderLeft" type="ColorRect" parent="PanelBox/TrackBox"]
+offset_left = 22.0
+offset_top = 2.0
+offset_right = 23.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.45, 0.72, 0.84, 0.9)
+
+[node name="TargetBorderRight" type="ColorRect" parent="PanelBox/TrackBox"]
+offset_left = 53.0
+offset_top = 2.0
+offset_right = 54.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.45, 0.72, 0.84, 0.9)
+
+[node name="NotesLayer" type="Control" parent="PanelBox/TrackBox"]
+clip_contents = true
+offset_right = 304.0
+offset_bottom = 32.0
+mouse_filter = 2
+
+[node name="MetaLabel" type="Label" parent="PanelBox"]
+offset_left = 8.0
+offset_top = 70.0
+offset_right = 328.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.78, 0.86, 0.9, 0.95)
+theme_override_colors/font_outline_color = Color(0.05, 0.07, 0.09, 0.96)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "[Esc] Cancel"
+horizontal_alignment = 1
+
+[node name="NoteSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_hit_sfx")
+volume_db = -6.0
+
+[node name="BiteSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_bite_sfx")
+volume_db = -6.0
