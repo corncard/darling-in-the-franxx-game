@@ -47,12 +47,11 @@ After each task, report concisely:
 - **Protected gameplay files and save schema:** Do not modify `project.godot`, `scenes/player.tscn`, `scripts/player.gd`, or the `user://save_data.cfg` save/load schema and keys unless the task explicitly requires those changes and the user asks for those exact changes.
 
 ## Commit Trailer Policy
-Every commit must include these exact co-author trailers:
+Every commit must include only these exact co-author trailers after a blank line:
 
 ```text
-Co-authored-by: Copilot <198982749+Copilot@users.noreply.github.com>
-Co-authored-by: Gemini <200291788+gemini-code-assist@users.noreply.github.com>
-Co-authored-by: Google AI <176961590+gemini-code-assist[bot]@users.noreply.github.com>
+Co-authored-by: Copilot <198982749+Copilot@github.com>
+Co-authored-by: Gemini <200291788+gemini-code-assist@github.com>
 ```
 
-Use only verified GitHub noreply identities; never guess `@google.com` addresses. Gemini and Google Antigravity use the supplied `gemini-code-assist` identity; do not invent a separate Antigravity bot email.
+Do not add additional co-author trailers or change these addresses.
